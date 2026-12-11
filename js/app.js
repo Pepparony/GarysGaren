@@ -1,0 +1,452 @@
+/*
+  Gray's Garden — front-end behaviour for the design prototype.
+
+  Nothing here talks to a server. The bag lives in localStorage, and checkout
+  deliberately has NO validation: pressing Pay (or any express button) always
+  goes to the success screen, even with every field empty. Card fields are
+  never read or stored.
+*/
+(function () {
+  'use strict';
+
+  var GG = window.GG || {};
+  var products = GG.products || [];
+
+  var CART_KEY = 'gg-cart';
+  var ORDER_KEY = 'gg-order';
+
+  var TAX_RATE = 0.085;      // $188 subtotal -> $16 tax, as in the design
+  var INSTALL_FEE = 49;
+  var EXPRESS_FEE = 14;
+
+  // Shown at checkout when the bag is empty, so the page always matches the design.
+  var SAMPLE_CART = ['fiddle-leaf-fig', 'snake-plant'];
+
+  var DATES = {
+    standard: { packed: 'Mon, Dec 14', door: 'Thu, Dec 17' },
+    express: { packed: 'Sat, Dec 12', door: 'Mon, Dec 14' }
+  };
+
+  var CHECK_ICON =
+    '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* ---------- storage (falls back to memory if the browser blocks it) ---------- */
+
+  var memory = {};
+
+  function load(storeName, key) {
+    try {
+      var raw = window[storeName].getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (err) {
+      return memory[key] || null;
+    }
+  }
+
+  function save(storeName, key, value) {
+    memory[key] = value;
+    try {
+      window[storeName].setItem(key, JSON.stringify(value));
+    } catch (err) {
+      /* keep the in-memory copy */
+    }
+  }
+
+  /* ---------- helpers ---------- */
+
+  function byId(id) {
+    for (var i = 0; i < products.length; i++) {
+      if (products[i].id === id) return products[i];
+    }
+    return null;
+  }
+
+  function money(amount) {
+    return '$' + amount;
+  }
+
+  function each(selector, fn, root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll(selector), fn);
+  }
+
+  function setText(selector, text) {
+    each(selector, function (el) {
+      el.textContent = text;
+    });
+  }
+
+  /* ---------- bag ---------- */
+
+  function readCart() {
+    var ids = load('localStorage', CART_KEY);
+    if (!Array.isArray(ids)) return [];
+    return ids.filter(function (id) {
+      return !!byId(id);
+    });
+  }
+
+  function writeCart(ids) {
+    save('localStorage', CART_KEY, ids);
+    updateBag();
+  }
+
+  // Adds the plant, or removes it if it is already in the bag. Returns true when added.
+  function toggleCart(id) {
+    var ids = readCart();
+    var index = ids.indexOf(id);
+    if (index === -1) ids.push(id);
+    else ids.splice(index, 1);
+    writeCart(ids);
+    return index === -1;
+  }
+
+  function updateBag() {
+    var count = readCart().length;
+    each('.bag-count', function (el) {
+      el.textContent = count;
+      el.hidden = count === 0;
+    });
+    each('.icon-btn.bag', function (el) {
+      el.setAttribute('aria-label', count ? 'Bag, ' + count + (count === 1 ? ' plant' : ' plants') : 'Bag');
+    });
+  }
+
+  /* ---------- product cards ---------- */
+
+  function cardHTML(p) {
+    var added = readCart().indexOf(p.id) !== -1;
+    return (
+      '<article class="card" data-id="' + p.id + '">' +
+        '<div class="card-media">' +
+          '<img src="' + p.image + '" alt="' + p.name + '" loading="lazy">' +
+          '<button type="button" class="card-add' + (added ? ' in-cart' : '') + '" aria-pressed="' + added + '">' +
+            '<span class="when-out">Add to cart</span>' +
+            '<span class="when-in">' + CHECK_ICON + 'In cart</span>' +
+            '<span class="when-remove">Remove</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="card-row">' +
+          '<h3 class="card-name">' + p.name + '</h3>' +
+          '<span class="card-price">' + money(p.price) + '</span>' +
+        '</div>' +
+        '<p class="card-meta">' +
+          '<span class="d-only">' + p.meta + '</span>' +
+          '<span class="m-only">' + p.metaShort + '</span>' +
+        '</p>' +
+      '</article>'
+    );
+  }
+
+  function syncCards() {
+    var ids = readCart();
+    each('.card', function (card) {
+      var added = ids.indexOf(card.getAttribute('data-id')) !== -1;
+      var btn = card.querySelector('.card-add');
+      if (!btn) return;
+      btn.classList.toggle('in-cart', added);
+      btn.setAttribute('aria-pressed', String(added));
+    });
+  }
+
+  function initCards() {
+    document.addEventListener('click', function (event) {
+      var addBtn = event.target.closest('.card-add');
+      var card = event.target.closest('.card');
+
+      if (addBtn && card) {
+        var added = toggleCart(card.getAttribute('data-id'));
+        addBtn.classList.toggle('in-cart', added);
+        addBtn.setAttribute('aria-pressed', String(added));
+        if (added) {
+          // Keep "In cart" showing until the pointer leaves, instead of flipping straight to "Remove".
+          addBtn.classList.add('just-added');
+          addBtn.addEventListener('mouseleave', function onLeave() {
+            addBtn.classList.remove('just-added');
+            addBtn.removeEventListener('mouseleave', onLeave);
+          });
+        }
+        return;
+      }
+
+      // Touch screens: tap a photo to reveal its Add to cart button.
+      if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
+        var tappedMedia = card && event.target.closest('.card-media');
+        each('.card.is-active', function (other) {
+          if (other !== card) other.classList.remove('is-active');
+        });
+        if (tappedMedia) card.classList.toggle('is-active');
+      }
+    });
+  }
+
+  /* ---------- shared header ---------- */
+
+  function initHeader() {
+    var header = document.querySelector('.site-header');
+    var menuBtn = document.querySelector('.menu-btn');
+
+    if (header && menuBtn) {
+      menuBtn.addEventListener('click', function () {
+        var open = header.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      each('.site-nav a', function (link) {
+        link.addEventListener('click', function () {
+          header.classList.remove('is-open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Links to pages that don't exist yet (Plant care, About, footer links) stay put.
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href="#"]');
+      if (link) event.preventDefault();
+    });
+  }
+
+  /* ---------- landing ---------- */
+
+  function initHome() {
+    var grid = document.getElementById('collection-grid');
+    if (grid) grid.innerHTML = products.slice(0, 6).map(cardHTML).join('');
+  }
+
+  /* ---------- catalog: every piece, no filters, no sorting ---------- */
+
+  function initCatalog() {
+    var grid = document.getElementById('catalog-grid');
+    if (grid) grid.innerHTML = products.map(cardHTML).join('');
+  }
+
+  /* ---------- checkout ---------- */
+
+  function initCheckout() {
+    var form = document.getElementById('checkout-form');
+    var placard = document.querySelector('.placard');
+    if (!form) return;
+
+    var ids = readCart();
+    if (!ids.length) ids = SAMPLE_CART.slice();
+    var items = ids.map(byId);
+
+    var state = { step: 1, shipping: 'standard', install: false };
+    var steps = form.querySelectorAll('.step');
+    var LAST_STEP = steps.length;
+
+    // The order, as small framed pieces
+    var list = document.getElementById('line-items');
+    if (list) {
+      list.innerHTML = items.map(function (p) {
+        return (
+          '<li class="piece">' +
+            '<span class="frame"><img src="' + p.image + '" alt=""></span>' +
+            '<span class="piece-info">' +
+              '<span class="piece-name">' + p.name + '</span>' +
+              '<span class="piece-meta">' + p.variant + '</span>' +
+            '</span>' +
+            '<span class="piece-price">' + money(p.price) + '</span>' +
+          '</li>'
+        );
+      }).join('');
+    }
+
+    var thumbs = document.getElementById('bar-thumbs');
+    if (thumbs) {
+      thumbs.innerHTML = items.slice(0, 3).map(function (p) {
+        return '<span><img src="' + p.image + '" alt=""></span>';
+      }).join('');
+    }
+
+    setText('#bar-count', items.length + (items.length === 1 ? ' piece' : ' pieces'));
+    setText('[data-install-title]', items.length === 1 ? 'Have us place it' : 'Have us place them');
+
+    function totals() {
+      var subtotal = items.reduce(function (sum, p) { return sum + p.price; }, 0);
+      var shipping = state.shipping === 'express' ? EXPRESS_FEE : 0;
+      var install = state.install ? INSTALL_FEE : 0;
+      var tax = Math.round(subtotal * TAX_RATE);
+      return { subtotal: subtotal, shipping: shipping, tax: tax, total: subtotal + shipping + install + tax };
+    }
+
+    function renderTotals() {
+      var t = totals();
+      setText('[data-subtotal]', money(t.subtotal));
+      setText('[data-tax]', money(t.tax));
+      setText('[data-total]', money(t.total));
+      each('[data-shipping]', function (el) {
+        el.textContent = t.shipping ? money(t.shipping) : 'Free';
+        el.classList.toggle('free', !t.shipping);
+      });
+      each('[data-install-row]', function (el) {
+        el.hidden = !state.install;
+      });
+    }
+
+    // One step on screen at a time. No checks: every step can always move on.
+    function showStep(n, focus) {
+      state.step = Math.max(1, Math.min(LAST_STEP, n));
+      each('.step', function (section) {
+        section.classList.toggle('is-active', Number(section.getAttribute('data-step')) === state.step);
+      });
+      each('.co-steps button', function (btn) {
+        var target = Number(btn.getAttribute('data-goto'));
+        btn.classList.toggle('is-current', target === state.step);
+        btn.classList.toggle('is-done', target < state.step);
+        if (target === state.step) btn.setAttribute('aria-current', 'step');
+        else btn.removeAttribute('aria-current');
+      });
+      if (focus) {
+        window.scrollTo(0, 0);
+        var title = form.querySelector('.step.is-active .step-title');
+        if (title) {
+          title.setAttribute('tabindex', '-1');
+          title.focus({ preventScroll: true });
+        }
+      }
+    }
+
+    each('[data-next]', function (btn) {
+      btn.addEventListener('click', function () { showStep(state.step + 1, true); });
+    });
+    each('[data-back]', function (btn) {
+      btn.addEventListener('click', function () { showStep(state.step - 1, true); });
+    });
+    each('.co-steps button', function (btn) {
+      btn.addEventListener('click', function () { showStep(Number(btn.getAttribute('data-goto')), true); });
+    });
+
+    // Enter in a field moves to the next step instead of submitting early
+    form.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' || event.target.tagName !== 'INPUT') return;
+      if (state.step < LAST_STEP) {
+        event.preventDefault();
+        showStep(state.step + 1, true);
+      }
+    });
+
+    // Arrival options
+    each('.option input', function (input) {
+      input.addEventListener('change', function () {
+        state.shipping = input.value;
+        each('.option', function (option) {
+          option.classList.toggle('is-selected', option.contains(input));
+        });
+        renderTotals();
+      });
+    });
+
+    // "Have us place them" switch
+    each('[data-install]', function (toggle) {
+      toggle.addEventListener('click', function () {
+        state.install = !state.install;
+        each('[data-install]', function (el) {
+          el.setAttribute('aria-checked', String(state.install));
+        });
+        renderTotals();
+      });
+    });
+
+    // Mobile: tap the bar to open the order
+    var bar = document.querySelector('.placard-bar');
+    if (bar && placard) {
+      bar.addEventListener('click', function () {
+        var open = placard.classList.toggle('is-open');
+        bar.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    // No validation on purpose: Pay and every express button go straight to success.
+    function placeOrder() {
+      var email = form.elements.email ? form.elements.email.value.trim() : '';
+      save('sessionStorage', ORDER_KEY, {
+        items: ids,
+        email: email,
+        shipping: state.shipping,
+        install: state.install
+      });
+      writeCart([]);
+      window.location.href = 'success.html';
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      placeOrder();
+    });
+
+    each('[data-express]', function (btn) {
+      btn.addEventListener('click', placeOrder);
+    });
+
+    showStep(1, false);
+    renderTotals();
+  }
+
+  /* ---------- success ---------- */
+
+  function initSuccess() {
+    var order = load('sessionStorage', ORDER_KEY) || {};
+    var orderItems = (Array.isArray(order.items) ? order.items : []).map(byId).filter(Boolean);
+    // Care tips are for the headline plant of the order (the priciest one).
+    var plant = orderItems.slice().sort(function (a, b) { return b.price - a.price; })[0] || byId('fiddle-leaf-fig');
+    var dates = DATES[order.shipping] || DATES.standard;
+
+    setText('#receipt-to', order.email || 'your email');
+    setText('#packed-date', dates.packed);
+    setText('#door-date', dates.door);
+
+    if (plant) {
+      setText('#care-title', 'Your ' + plant.name + ' likes');
+      setText('#care-light', plant.care.light);
+      setText('#care-water', plant.care.water);
+    }
+
+    var placeBtn = document.getElementById('place-btn');
+    if (placeBtn) {
+      var markBooked = function (label) {
+        placeBtn.innerHTML = CHECK_ICON + '<span>' + label + '</span>';
+        placeBtn.classList.add('is-done');
+        placeBtn.style.gap = '8px';
+        placeBtn.disabled = true;
+      };
+      if (order.install) {
+        markBooked('Placement booked');
+      } else {
+        placeBtn.addEventListener('click', function () {
+          markBooked('Placement added');
+        });
+      }
+    }
+  }
+
+  /* ---------- boot ---------- */
+
+  function init() {
+    var page = document.body.getAttribute('data-page');
+
+    initHeader();
+    initCards();
+
+    if (page === 'home') initHome();
+    if (page === 'catalog') initCatalog();
+    if (page === 'checkout') initCheckout();
+    if (page === 'success') initSuccess();
+
+    updateBag();
+
+    // Coming back with the browser's Back button: refresh anything that shows bag state.
+    window.addEventListener('pageshow', function (event) {
+      if (!event.persisted) return;
+      if (page === 'checkout') {
+        window.location.reload();
+        return;
+      }
+      updateBag();
+      syncCards();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

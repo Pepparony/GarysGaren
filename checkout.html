@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Gray's Garden</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232E5E3E'/%3E%3Cpath d='M16 25V14M16 18c0-4 3-6 7-6 0 4-3 6-7 6zM16 21c0-3.200-2.400-5-5.600-5 0 3.200 2.400 5 5.600 5z' fill='none' stroke='white' stroke-width='1.800' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body data-page="checkout" class="co-page">
+
+  <header class="co-top">
+    <a class="logo" href="index.html">Gray's Garden</a>
+    <ol class="co-steps" aria-label="Checkout steps">
+      <li><button type="button" data-goto="1"><span class="num">I</span>Details</button></li>
+      <li><button type="button" data-goto="2"><span class="num">II</span>Delivery</button></li>
+      <li><button type="button" data-goto="3"><span class="num">III</span>Payment</button></li>
+    </ol>
+    <div class="secure">
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="10.500" width="14" height="10" rx="2.500" fill="#55595A"/>
+        <path d="M8 10.500V8a4 4 0 0 1 8 0v2.500" fill="none" stroke="#55595A" stroke-width="2.200"/>
+      </svg>
+      <span>Secure<span class="d-only"> checkout</span></span>
+    </div>
+  </header>
+
+  <main class="co-body">
+
+    <!--
+      Design prototype: novalidate + no required fields on purpose.
+      Continue always moves on, and Pay (or any express button) always
+      lands on success.html, even with every field empty.
+    -->
+    <form class="co-form" id="checkout-form" novalidate autocomplete="off">
+
+      <!-- I. Details -->
+      <section class="step" data-step="1" aria-labelledby="step1-title">
+        <div class="step-head">
+          <p class="step-kicker">Step I of III</p>
+          <h1 class="step-title" id="step1-title">Who is it <em>for?</em></h1>
+          <p class="step-lede">We'll send the receipt and its care card here.</p>
+        </div>
+
+        <div class="fields">
+          <label class="field">
+            <span class="field-label">Email</span>
+            <input type="email" name="email" placeholder="you@example.com" autocomplete="off">
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">First name</span>
+              <input type="text" name="first" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="field-label">Last name</span>
+              <input type="text" name="last" autocomplete="off">
+            </label>
+          </div>
+          <label class="field">
+            <span class="field-label">Phone <small>· optional, for delivery day</small></span>
+            <input type="tel" name="phone" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="next" data-next>
+            Continue to delivery
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <a class="back" href="catalog.html">Keep browsing</a>
+        </div>
+      </section>
+
+      <!-- II. Delivery -->
+      <section class="step" data-step="2" aria-labelledby="step2-title">
+        <div class="step-head">
+          <p class="step-kicker">Step II of III</p>
+          <h1 class="step-title" id="step2-title">Where will it <em>live?</em></h1>
+          <p class="step-lede">Every piece is wrapped by hand and brought to your door by someone who knows plants.</p>
+        </div>
+
+        <div class="fields">
+          <label class="field has-icon">
+            <span class="field-label">Street address</span>
+            <input type="text" name="address" autocomplete="off">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.500" fill="none" stroke="#8A8A86" stroke-width="1.800"/>
+              <path d="M16 16l4.500 4.500" fill="none" stroke="#8A8A86" stroke-width="1.800" stroke-linecap="round"/>
+            </svg>
+          </label>
+          <label class="field">
+            <span class="field-label">Apartment, suite <small>· optional</small></span>
+            <input type="text" name="unit" autocomplete="off">
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">City</span>
+              <input type="text" name="city" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="field-label">ZIP</span>
+              <input type="text" name="zip" inputmode="numeric" autocomplete="off">
+            </label>
+          </div>
+        </div>
+
+        <div class="group">
+          <h2 class="group-label">Arrival</h2>
+          <div class="options">
+            <label class="option is-selected">
+              <input type="radio" name="delivery" value="standard" checked>
+              <span class="radio"></span>
+              <span class="label">
+                <strong>Thursday, Dec 17</strong>
+                <span>Standard, hand-delivered</span>
+              </span>
+              <span class="price free">Free</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="delivery" value="express">
+              <span class="radio"></span>
+              <span class="label">
+                <strong>Monday, Dec 14</strong>
+                <span>Priority</span>
+              </span>
+              <span class="price">$14</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" class="install-card" role="switch" aria-checked="false" data-install>
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 11l8-6.500 8 6.500V20H4z" fill="none" stroke="#2E5E3E" stroke-width="1.600" stroke-linejoin="round"/>
+            <path d="M12 19v-5M12 14c0-2 1.500-3 3.500-3 0 2-1.500 3-3.500 3z" fill="none" stroke="#2E5E3E" stroke-width="1.400" stroke-linejoin="round"/>
+          </svg>
+          <span class="txt">
+            <span class="t" data-install-title>Have us place them</span>
+            <span class="s">Potted and styled in your home · +$49</span>
+          </span>
+          <span class="switch"></span>
+        </button>
+
+        <div class="step-actions">
+          <button type="button" class="next" data-next>
+            Continue to payment
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="back" data-back>
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back
+          </button>
+        </div>
+      </section>
+
+      <!-- III. Payment -->
+      <section class="step" data-step="3" aria-labelledby="step3-title">
+        <div class="step-head">
+          <p class="step-kicker">Step III of III</p>
+          <h1 class="step-title" id="step3-title">Make it <em>yours.</em></h1>
+          <p class="step-lede">One last thing. Arrives alive, or it's free.</p>
+        </div>
+
+        <div class="group">
+          <div class="express-row">
+            <button type="button" class="xpay apple" data-express aria-label="Apple Pay">
+              <svg width="16" height="18" viewBox="0 0 17 20" aria-hidden="true">
+                <path d="M14 10.600c0-2.500 2-3.700 2.100-3.800-1.200-1.700-3-1.900-3.600-2-1.500-.200-3 .900-3.800.900-.800 0-2-.900-3.300-.900C3.700 4.900 2.100 5.900 1.200 7.400-.600 10.500.700 15.100 2.500 17.700c.900 1.300 1.900 2.700 3.200 2.600 1.300-.100 1.800-.800 3.300-.800 1.600 0 2 .800 3.300.800 1.400 0 2.300-1.300 3.100-2.600 1-1.400 1.400-2.800 1.400-2.900 0 0-2.700-1-2.800-4.200zM11.500 3.200c.700-.900 1.200-2 1-3.200-1 .100-2.200.700-2.900 1.500-.600.700-1.200 1.900-1 3 1.100.100 2.200-.500 2.900-1.300z" fill="#FFFFFF"/>
+              </svg>
+              Pay
+            </button>
+            <button type="button" class="xpay shop" data-express aria-label="Shop Pay">shop<span>Pay</span></button>
+            <button type="button" class="xpay paypal" data-express aria-label="PayPal">Pay<span>Pal</span></button>
+          </div>
+          <div class="or">or pay with card</div>
+        </div>
+
+        <div class="fields">
+          <label class="field has-icon">
+            <span class="field-label">Card number</span>
+            <input type="text" inputmode="numeric" placeholder="1234 1234 1234 1234" autocomplete="off">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="10.500" width="14" height="10" rx="2.500" fill="#8A8A86"/>
+              <path d="M8 10.500V8a4 4 0 0 1 8 0v2.500" fill="none" stroke="#8A8A86" stroke-width="2.200"/>
+            </svg>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">Expiry</span>
+              <input type="text" inputmode="numeric" placeholder="MM / YY" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="field-label">CVC</span>
+              <input type="text" inputmode="numeric" placeholder="123" autocomplete="off">
+            </label>
+          </div>
+          <label class="field">
+            <span class="field-label">Name on card</span>
+            <input type="text" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="step-actions">
+          <button type="submit" class="next">Pay <span data-total>$204</span></button>
+          <p class="pay-note">No account needed.</p>
+          <button type="button" class="back" data-back>
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back
+          </button>
+        </div>
+      </section>
+
+    </form>
+
+    <!-- The order, as a gallery wall label -->
+    <aside class="placard" aria-label="Your order">
+
+      <button type="button" class="placard-bar" aria-expanded="false" aria-controls="placard-details">
+        <span class="bar-thumbs" id="bar-thumbs"></span>
+        <span class="bar-count">
+          <span id="bar-count">2 pieces</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" fill="none" stroke="#1F2321" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="bar-total" data-total>$204</span>
+      </button>
+
+      <p class="placard-kicker">Your order</p>
+
+      <div class="placard-details" id="placard-details">
+        <ul class="pieces" id="line-items"></ul>
+
+        <hr class="rule">
+
+        <dl class="totals">
+          <div><dt>Subtotal</dt><dd data-subtotal>$188</dd></div>
+          <div data-install-row hidden><dt>Placement</dt><dd>$49</dd></div>
+          <div><dt>Delivery</dt><dd class="free" data-shipping>Free</dd></div>
+          <div><dt>Tax</dt><dd data-tax>$16</dd></div>
+        </dl>
+
+        <hr class="rule">
+
+        <div class="grand">
+          <span>Total</span>
+          <strong data-total>$204</strong>
+        </div>
+
+        <p class="guarantee">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l7.500 3v5.500c0 4.500-3.200 8.200-7.500 9.500-4.300-1.300-7.500-5-7.500-9.500V6z" fill="none" stroke="#2E5E3E" stroke-width="1.600" stroke-linejoin="round"/>
+            <path d="M8.500 12l2.500 2.500 4.500-4.500" fill="none" stroke="#2E5E3E" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          30-day guarantee. Arrives alive, or it's free.
+        </p>
+      </div>
+
+    </aside>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
