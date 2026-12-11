@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gray's Garden — Plants that are a piece of art</title>
-  <meta name="description" content="Sculptural plants shipped to your door, or placed in your home by us.">
+  <meta name="description" content="Sculptural plants, grown and shaped by hand close to home.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232E5E3E'/%3E%3Cpath d='M16 25V14M16 18c0-4 3-6 7-6 0 4-3 6-7 6zM16 21c0-3.200-2.400-5-5.600-5 0 3.200 2.400 5 5.600 5z' fill='none' stroke='white' stroke-width='1.800' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,12 +20,6 @@
     </symbol>
   </svg>
 
-  <div class="announce">
-    <span>Free shipping over $75</span>
-    <i></i>
-    <span>Arrives alive, or it's free</span>
-  </div>
-
   <header class="site-header container">
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
@@ -34,18 +28,11 @@
     </button>
     <a class="logo" href="index.html">Gray's Garden</a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <a href="catalog.html">Shop</a>
-      <a href="#art">The craft</a>
-      <a href="#">Plant care</a>
-      <a href="#">About</a>
+      <a href="catalog.html">View Collection</a>
+      <a href="process.html">The Process</a>
+      <a href="about.html">About Us</a>
     </nav>
     <div class="header-icons">
-      <button class="icon-btn search" type="button" aria-label="Search">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="1.800"/>
-          <path d="M16 16l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/>
-        </svg>
-      </button>
       <a class="icon-btn bag" href="checkout.html" aria-label="Bag">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 8h14l-1.200 11.500a1.500 1.500 0 0 1-1.500 1.500H7.700a1.500 1.500 0 0 1-1.500-1.500z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/>
@@ -57,12 +44,8 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero: the piece first, then the words -->
     <section class="hero container">
-      <div class="hero-copy">
-        <h1>Plants that are a piece of <em>art.</em></h1>
-        <p class="hero-sub">Sculptural plants shipped to your door, or placed in your home by us.</p>
-      </div>
       <div class="hero-media">
         <img src="assets/images/fiddle-leaf-fig.jpg" alt="Fiddle leaf fig against a pale grey wall">
         <div class="hero-tag">
@@ -70,9 +53,12 @@
           <span><span class="d-only"><em>Ficus lyrata</em> · </span>4 ft · $129</span>
         </div>
       </div>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="catalog.html">Shop plants</a>
-        <a class="btn btn-outline" href="#">Book installation</a>
+      <div class="hero-text">
+        <h1>Plants that are a piece of <em>art.</em></h1>
+        <div class="hero-side">
+          <p class="hero-sub">Sculptural plants, grown and shaped by hand close to home.</p>
+          <a class="btn btn-primary" href="catalog.html">View Collection</a>
+        </div>
       </div>
     </section>
 
@@ -84,14 +70,6 @@
           <path d="M8.500 12l2.500 2.500 4.500-4.500" fill="none" stroke="#2E5E3E" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         Arrives alive, or it's free
-      </li>
-      <li class="ship">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="#2E5E3E" stroke-width="1.600" stroke-linejoin="round"/>
-          <circle cx="7" cy="17.500" r="1.800" fill="#FFFFFF" stroke="#2E5E3E" stroke-width="1.600"/>
-          <circle cx="17" cy="17.500" r="1.800" fill="#FFFFFF" stroke="#2E5E3E" stroke-width="1.600"/>
-        </svg>
-        Free shipping over $75
       </li>
       <li>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
@@ -174,8 +152,8 @@
     <div class="container footer-inner">
       <a class="footer-logo" href="index.html">Gray's Garden</a>
       <nav class="footer-links" aria-label="Footer">
-        <a href="#">Shipping</a>
-        <a href="#">Guarantee</a>
+        <a href="process.html">The Process</a>
+        <a href="about.html">About Us</a>
         <a href="#">Contact</a>
         <a class="ig" href="#">Instagram</a>
       </nav>

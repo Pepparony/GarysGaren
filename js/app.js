@@ -31,6 +31,10 @@
     '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">' +
     '<path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  var ARROW_ICON =
+    '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
   /* ---------- storage (falls back to memory if the browser blocks it) ---------- */
 
   var memory = {};
@@ -91,14 +95,10 @@
     updateBag();
   }
 
-  // Adds the plant, or removes it if it is already in the bag. Returns true when added.
-  function toggleCart(id) {
+  function addToCart(id) {
     var ids = readCart();
-    var index = ids.indexOf(id);
-    if (index === -1) ids.push(id);
-    else ids.splice(index, 1);
+    if (ids.indexOf(id) === -1) ids.push(id);
     writeCart(ids);
-    return index === -1;
   }
 
   function updateBag() {
@@ -122,8 +122,7 @@
           '<img src="' + p.image + '" alt="' + p.name + '" loading="lazy">' +
           '<button type="button" class="card-add' + (added ? ' in-cart' : '') + '" aria-pressed="' + added + '">' +
             '<span class="when-out">Add to cart</span>' +
-            '<span class="when-in">' + CHECK_ICON + 'In cart</span>' +
-            '<span class="when-remove">Remove</span>' +
+            '<span class="when-in">View cart' + ARROW_ICON + '</span>' +
           '</button>' +
         '</div>' +
         '<div class="card-row">' +
@@ -155,17 +154,14 @@
       var card = event.target.closest('.card');
 
       if (addBtn && card) {
-        var added = toggleCart(card.getAttribute('data-id'));
-        addBtn.classList.toggle('in-cart', added);
-        addBtn.setAttribute('aria-pressed', String(added));
-        if (added) {
-          // Keep "In cart" showing until the pointer leaves, instead of flipping straight to "Remove".
-          addBtn.classList.add('just-added');
-          addBtn.addEventListener('mouseleave', function onLeave() {
-            addBtn.classList.remove('just-added');
-            addBtn.removeEventListener('mouseleave', onLeave);
-          });
+        // Once a piece is in the bag, the same button takes you to it.
+        if (addBtn.classList.contains('in-cart')) {
+          window.location.href = 'checkout.html';
+          return;
         }
+        addToCart(card.getAttribute('data-id'));
+        addBtn.classList.add('in-cart');
+        addBtn.setAttribute('aria-pressed', 'true');
         return;
       }
 
@@ -235,13 +231,30 @@
     var steps = form.querySelectorAll('.step');
     var LAST_STEP = steps.length;
 
-    // The order, as small framed pieces
+    // The artwork itself, shown whole before any form
+    var art = document.getElementById('co-art-pieces');
+    if (art) {
+      art.setAttribute('data-count', String(Math.min(items.length, 3)));
+      art.innerHTML = items.map(function (p) {
+        return (
+          '<figure class="art-piece">' +
+            '<img src="' + p.image + '" alt="' + p.name + '">' +
+            '<figcaption>' +
+              '<span class="art-piece-name">' + p.name + '</span>' +
+              '<span class="art-piece-meta">' + p.variant + '</span>' +
+              '<span class="art-piece-price">' + money(p.price) + '</span>' +
+            '</figcaption>' +
+          '</figure>'
+        );
+      }).join('');
+    }
+
+    // The order, by name, beside the form
     var list = document.getElementById('line-items');
     if (list) {
       list.innerHTML = items.map(function (p) {
         return (
           '<li class="piece">' +
-            '<span class="frame"><img src="' + p.image + '" alt=""></span>' +
             '<span class="piece-info">' +
               '<span class="piece-name">' + p.name + '</span>' +
               '<span class="piece-meta">' + p.variant + '</span>' +
@@ -252,14 +265,12 @@
       }).join('');
     }
 
-    var thumbs = document.getElementById('bar-thumbs');
-    if (thumbs) {
-      thumbs.innerHTML = items.slice(0, 3).map(function (p) {
-        return '<span><img src="' + p.image + '" alt=""></span>';
-      }).join('');
-    }
-
-    setText('#bar-count', items.length + (items.length === 1 ? ' piece' : ' pieces'));
+    // Name the pieces instead of counting them
+    var names = items.map(function (p) { return p.name; });
+    var title = names.length === 1 ? names[0]
+      : names.length === 2 ? names[0] + ' & ' + names[1]
+      : names[0] + ' & ' + (names.length - 1) + ' more';
+    setText('[data-piece-names]', title);
     setText('[data-install-title]', items.length === 1 ? 'Have us place it' : 'Have us place them');
 
     function totals() {
@@ -298,7 +309,8 @@
         else btn.removeAttribute('aria-current');
       });
       if (focus) {
-        window.scrollTo(0, 0);
+        var details = document.getElementById('details');
+        if (details) window.scrollTo(0, details.getBoundingClientRect().top + window.pageYOffset);
         var title = form.querySelector('.step.is-active .step-title');
         if (title) {
           title.setAttribute('tabindex', '-1');

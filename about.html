@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us — Gray's Garden</title>
+  <meta name="description" content="Gray's Garden is a small local studio that treats plants as living art.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232E5E3E'/%3E%3Cpath d='M16 25V14M16 18c0-4 3-6 7-6 0 4-3 6-7 6zM16 21c0-3.200-2.400-5-5.600-5 0 3.200 2.400 5 5.600 5z' fill='none' stroke='white' stroke-width='1.800' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="about">
+
+  <header class="site-header container">
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <a class="logo" href="index.html">Gray's Garden</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="catalog.html">View Collection</a>
+      <a href="process.html">The Process</a>
+      <a href="about.html" aria-current="page">About Us</a>
+    </nav>
+    <div class="header-icons">
+      <a class="icon-btn bag" href="checkout.html" aria-label="Bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 8h14l-1.200 11.500a1.500 1.500 0 0 1-1.500 1.500H7.700a1.500 1.500 0 0 1-1.500-1.500z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/>
+          <path d="M9 8V6.500a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.800"/>
+        </svg>
+        <span class="bag-count" hidden></span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro container">
+      <p class="kicker">About us</p>
+      <h1>A small studio for <em>living art.</em></h1>
+    </section>
+
+    <div class="container">
+      <div class="about-image">
+        <img src="assets/images/installation.jpg" alt="Finished pieces resting on a sideboard in the studio">
+      </div>
+    </div>
+
+    <section class="statement container">
+      <blockquote>A good plant deserves the same care as a painting on the wall. So <em>we make them that way.</em></blockquote>
+      <div class="statement-body">
+        <p>Gray's Garden is a small, local studio. Every piece is grown nearby, shaped by our own hands and delivered by us, never by a warehouse.</p>
+        <p>We keep the collection small on purpose. Each plant is one of one, and when a piece is gone, it's gone.</p>
+      </div>
+    </section>
+
+    <ol class="principles container">
+      <li>
+        <span class="stage-num">I</span>
+        <h3>Local.</h3>
+        <p>Grown, finished and delivered close to home.</p>
+      </li>
+      <li>
+        <span class="stage-num">II</span>
+        <h3>Handmade.</h3>
+        <p>Shaped and potted by hand, one piece at a time.</p>
+      </li>
+      <li>
+        <span class="stage-num">III</span>
+        <h3>Lasting.</h3>
+        <p>Arrives alive, or it's free. And we're here to help it thrive after.</p>
+      </li>
+    </ol>
+
+    <section class="closing">
+      <div class="container closing-inner">
+        <h2>Find the piece that belongs <em>in your home.</em></h2>
+        <a class="btn btn-primary" href="catalog.html">View Collection</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-logo" href="index.html">Gray's Garden</a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="process.html">The Process</a>
+        <a href="about.html">About Us</a>
+        <a href="#">Contact</a>
+        <a class="ig" href="#">Instagram</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

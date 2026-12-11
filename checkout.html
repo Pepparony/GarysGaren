@@ -29,7 +29,20 @@
     </div>
   </header>
 
-  <main class="co-body">
+  <!-- The artwork, whole, before any form. Scroll down to make it yours. -->
+  <section class="co-art" aria-labelledby="art-title">
+    <p class="co-art-kicker">You're bringing home</p>
+    <h1 class="co-art-title" id="art-title" data-piece-names>Fiddle Leaf Fig &amp; Snake Plant</h1>
+    <div class="co-art-pieces" id="co-art-pieces"></div>
+    <a class="co-art-cue" href="#details">
+      Make it yours
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </section>
+
+  <main class="co-body" id="details">
 
     <!--
       Design prototype: novalidate + no required fields on purpose.
@@ -42,7 +55,7 @@
       <section class="step" data-step="1" aria-labelledby="step1-title">
         <div class="step-head">
           <p class="step-kicker">Step I of III</p>
-          <h1 class="step-title" id="step1-title">Who is it <em>for?</em></h1>
+          <h2 class="step-title" id="step1-title">Who is it <em>for?</em></h2>
           <p class="step-lede">We'll send the receipt and its care card here.</p>
         </div>
 
@@ -80,7 +93,7 @@
       <section class="step" data-step="2" aria-labelledby="step2-title">
         <div class="step-head">
           <p class="step-kicker">Step II of III</p>
-          <h1 class="step-title" id="step2-title">Where will it <em>live?</em></h1>
+          <h2 class="step-title" id="step2-title">Where will it <em>live?</em></h2>
           <p class="step-lede">Every piece is wrapped by hand and brought to your door by someone who knows plants.</p>
         </div>
 
@@ -161,7 +174,7 @@
       <section class="step" data-step="3" aria-labelledby="step3-title">
         <div class="step-head">
           <p class="step-kicker">Step III of III</p>
-          <h1 class="step-title" id="step3-title">Make it <em>yours.</em></h1>
+          <h2 class="step-title" id="step3-title">Make it <em>yours.</em></h2>
           <p class="step-lede">One last thing. Arrives alive, or it's free.</p>
         </div>
 
@@ -220,9 +233,8 @@
     <aside class="placard" aria-label="Your order">
 
       <button type="button" class="placard-bar" aria-expanded="false" aria-controls="placard-details">
-        <span class="bar-thumbs" id="bar-thumbs"></span>
         <span class="bar-count">
-          <span id="bar-count">2 pieces</span>
+          <span class="bar-name" data-piece-names>Fiddle Leaf Fig &amp; Snake Plant</span>
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 9l6 6 6-6" fill="none" stroke="#1F2321" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>

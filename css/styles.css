@@ -264,61 +264,20 @@ svg {
   color: var(--white);
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero: the piece first, then the words ---------- */
 
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 560fr) minmax(0, 712fr);
-  grid-template-rows: 1fr auto auto 1fr;
-  column-gap: var(--gutter);
-  padding-top: 24px;
-}
-
-.hero-copy {
-  grid-column: 1;
-  grid-row: 2;
   display: flex;
   flex-direction: column;
-  gap: 28px;
-}
-
-.hero h1 {
-  font-family: var(--serif);
-  font-size: clamp(60px, 7.2223vw, 104px);
-  line-height: 0.923;
-  letter-spacing: -0.03em;
-}
-
-.hero h1 em,
-.success h1 em {
-  color: var(--green);
-  font-style: italic;
-}
-
-.hero-sub {
-  max-width: 460px;
-  color: var(--muted);
-  font-size: 20px;
-  line-height: 30px;
-}
-
-.hero-actions {
-  grid-column: 1;
-  grid-row: 3;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  padding-top: 36px;
-  padding-bottom: 40px;
+  gap: 56px;
+  padding-top: 8px;
+  padding-bottom: 24px;
 }
 
 .hero-media {
-  grid-column: 2;
-  grid-row: 1 / 5;
   position: relative;
-  height: clamp(460px, 47.92vw, 690px);
-  border-radius: 8px;
+  height: clamp(440px, 50vw, 680px);
+  border-radius: 28px;
   background: var(--stone);
   overflow: hidden;
 }
@@ -327,17 +286,18 @@ svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 32%;
 }
 
 .hero-tag {
   position: absolute;
-  left: 28px;
-  bottom: 28px;
+  left: 32px;
+  bottom: 32px;
   display: flex;
   flex-direction: column;
   gap: 2px;
   padding: 14px 18px;
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--white);
 }
 
@@ -356,6 +316,41 @@ svg {
 
 .hero-tag em {
   font-style: italic;
+}
+
+.hero-text {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: end;
+  gap: var(--gutter);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(60px, 7.2223vw, 104px);
+  line-height: 0.923;
+  letter-spacing: -0.03em;
+}
+
+.hero h1 em,
+.success h1 em {
+  color: var(--green);
+  font-style: italic;
+}
+
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  padding-bottom: 10px;
+}
+
+.hero-sub {
+  max-width: 400px;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 30px;
 }
 
 /* ---------- Trust row ---------- */
@@ -524,8 +519,7 @@ svg {
   color: var(--ink);
 }
 
-.card-add .when-in,
-.card-add .when-remove {
+.card-add .when-in {
   display: none;
 }
 
@@ -536,18 +530,7 @@ svg {
 .card-add.in-cart .when-in {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-}
-
-/* .just-added holds "In cart" until the pointer leaves after clicking Add */
-@media (hover: hover) {
-  .card-add.in-cart:not(.just-added):hover .when-in {
-    display: none;
-  }
-
-  .card-add.in-cart:not(.just-added):hover .when-remove {
-    display: inline;
-  }
+  gap: 8px;
 }
 
 .card-row {
@@ -1130,30 +1113,14 @@ svg {
 
   /* Hero */
   .hero {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding-top: 8px;
+    gap: 28px;
+    padding-top: 4px;
     padding-bottom: 32px;
   }
 
-  .hero-copy {
-    gap: 20px;
-  }
-
-  .hero h1 {
-    font-size: 54px;
-    line-height: 52px;
-  }
-
-  .hero-sub {
-    max-width: none;
-    font-size: 17px;
-    line-height: 25px;
-  }
-
   .hero-media {
-    height: 300px;
+    height: 420px;
+    border-radius: 22px;
   }
 
   .hero-tag {
@@ -1173,12 +1140,28 @@ svg {
     line-height: 16px;
   }
 
-  .hero-actions {
+  .hero-text {
+    display: flex;
     flex-direction: column;
-    flex-wrap: nowrap;
     align-items: stretch;
-    gap: 10px;
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: 54px;
+    line-height: 52px;
+  }
+
+  .hero-side {
+    align-items: stretch;
+    gap: 24px;
     padding: 0;
+  }
+
+  .hero-sub {
+    max-width: none;
+    font-size: 17px;
+    line-height: 25px;
   }
 
   /* Trust row */
