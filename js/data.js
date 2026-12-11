@@ -111,3 +111,6 @@ GG.products = [
     care: { light: 'Bright, indirect light', water: 'Water every 10 days' }
   }
 ];
+
+/* The five signature pieces shown large in the landing page slider, in order. */
+GG.featured = ['fiddle-leaf-fig', 'monstera', 'snake-plant', 'zz-plant', 'rubber-plant'];

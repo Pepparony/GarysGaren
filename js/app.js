@@ -207,6 +207,84 @@
   function initHome() {
     var grid = document.getElementById('collection-grid');
     if (grid) grid.innerHTML = products.slice(0, 6).map(cardHTML).join('');
+    initFeatured();
+  }
+
+  // Signature pieces: large slides, scroll/swipe sideways, arrows + progress bar.
+  function slideHTML(p, i) {
+    var added = readCart().indexOf(p.id) !== -1;
+    var num = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][i] || String(i + 1);
+    return (
+      '<article class="card slide" data-id="' + p.id + '" aria-roledescription="slide" aria-label="' + p.name + '">' +
+        '<div class="card-media">' +
+          '<img src="' + p.image + '" alt="' + p.name + '"' + (i > 1 ? ' loading="lazy"' : '') + '>' +
+          '<button type="button" class="card-add' + (added ? ' in-cart' : '') + '" aria-pressed="' + added + '">' +
+            '<span class="when-out">Add to cart</span>' +
+            '<span class="when-in">View cart' + ARROW_ICON + '</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="slide-label">' +
+          '<h3 class="slide-name"><span class="slide-num">' + num + '</span>' + p.name + '</h3>' +
+          '<span class="slide-price">' + money(p.price) + '</span>' +
+        '</div>' +
+        '<p class="slide-meta">' + p.variant + '</p>' +
+      '</article>'
+    );
+  }
+
+  function initFeatured() {
+    var track = document.getElementById('featured-track');
+    if (!track) return;
+
+    var featured = (GG.featured || []).map(byId).filter(Boolean);
+    if (!featured.length) featured = products.slice(0, 5);
+    track.innerHTML = featured.map(slideHTML).join('');
+
+    var thumb = document.getElementById('featured-thumb');
+    var count = document.getElementById('featured-count');
+    var prev = document.getElementById('featured-prev');
+    var next = document.getElementById('featured-next');
+    var total = featured.length;
+
+    function pad(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function step() {
+      var first = track.querySelector('.slide');
+      if (!first) return track.clientWidth;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return first.getBoundingClientRect().width + gap;
+    }
+
+    function update() {
+      var max = track.scrollWidth - track.clientWidth;
+      var frac = track.scrollWidth ? track.clientWidth / track.scrollWidth : 1;
+      var pos = max > 0 ? track.scrollLeft / max : 0;
+      if (thumb) {
+        thumb.style.width = (frac * 100) + '%';
+        thumb.style.transform = 'translateX(' + (pos * (1 / frac - 1) * 100) + '%)';
+      }
+      var index = pos > 0.985 ? total : Math.min(total, Math.round(track.scrollLeft / step()) + 1);
+      if (count) count.textContent = pad(index) + ' / ' + pad(total);
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= max - 2;
+    }
+
+    if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step() }); });
+    if (next) next.addEventListener('click', function () { track.scrollBy({ left: step() }); });
+
+    track.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight') { event.preventDefault(); track.scrollBy({ left: step() }); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); track.scrollBy({ left: -step() }); }
+    });
+
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    each('img', function (img) {
+      if (!img.complete) img.addEventListener('load', update);
+    }, track);
+    update();
   }
 
   /* ---------- catalog: every piece, no filters, no sorting ---------- */

@@ -353,38 +353,43 @@ svg {
   line-height: 30px;
 }
 
-/* ---------- Trust row ---------- */
+/* ---------- Trust line: small, one row above the hero image ---------- */
 
 .trust {
   display: flex;
-  gap: 24px;
-  padding-block: 48px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 36px;
+  margin-bottom: -36px; /* sits 20px above the image instead of the hero's 56px gap */
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .trust li {
-  flex: 1 1 0;
   display: flex;
   align-items: center;
-  gap: 14px;
-  font-size: 16px;
-  line-height: 22px;
-  font-weight: 500;
+  gap: 8px;
+  white-space: nowrap;
 }
 
 .trust .ico {
-  width: 28px;
-  height: 28px;
+  width: 16px;
+  height: 16px;
 }
 
 .stars {
   display: flex;
-  gap: 2px;
+  gap: 1px;
   flex-shrink: 0;
 }
 
 .stars svg {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
 }
 
 /* ---------- Collection + product cards ---------- */
@@ -588,6 +593,184 @@ svg {
   transform: translateX(4px);
 }
 
+/* ---------- Landing: signature pieces slider ---------- */
+
+/* The heading's container stops short; the slider runs edge to edge under it */
+.collection > .collection-inner:first-child {
+  padding-bottom: 0;
+}
+
+.collection-rest {
+  padding-top: 96px;
+}
+
+.featured {
+  --slide-h: min(76vh, 720px);
+  --edge: calc(max(0px, (100% - var(--page)) / 2) + var(--gutter));
+  margin-top: 36px;
+}
+
+.featured-track {
+  display: flex;
+  gap: 32px;
+  padding-inline: var(--edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.featured-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keeps space after the last slide */
+.featured-track::after {
+  content: "";
+  flex: 0 0 1px;
+}
+
+.featured-track:focus-visible {
+  outline: none;
+}
+
+.featured-track:focus-visible .slide .card-media {
+  box-shadow: 0 0 0 2px var(--green);
+}
+
+.slide {
+  flex: 0 0 auto;
+  width: calc(var(--slide-h) * 0.8);
+  gap: 0;
+  scroll-snap-align: start;
+}
+
+.slide .card-media {
+  height: var(--slide-h);
+  aspect-ratio: auto;
+  border-radius: 18px;
+}
+
+.slide .card-media img {
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .slide:hover .card-media img {
+    transform: scale(1.025);
+  }
+}
+
+.slide .card-add {
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  height: 56px;
+  font-size: 16px;
+}
+
+.slide-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 22px;
+}
+
+.slide-num {
+  color: var(--green);
+  font-family: var(--serif);
+  font-size: 20px;
+  font-style: italic;
+  margin-right: 12px;
+}
+
+.slide-name {
+  font-family: var(--serif);
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: -0.015em;
+}
+
+.slide-price {
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.slide-meta {
+  padding-top: 4px;
+  color: var(--faint);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.featured-controls {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-top: 40px;
+}
+
+.featured-progress {
+  position: relative;
+  flex: 1 1 auto;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--stone);
+  overflow: hidden;
+}
+
+.featured-progress span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 20%;
+  border-radius: 999px;
+  background: var(--ink);
+  transition: transform 0.12s linear;
+}
+
+.featured-count {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.featured-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.arrow-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.arrow-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 /* ---------- It's art ---------- */
 
 .art {
@@ -737,6 +920,87 @@ svg {
 
 .footer-links a:hover {
   color: var(--ink);
+}
+
+/* ---------- CTA footer: closes out every page ---------- */
+
+.cta-footer {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.cta-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding-top: 144px;
+  padding-bottom: 136px;
+  text-align: center;
+}
+
+.cta-title {
+  max-width: 920px;
+  font-family: var(--serif);
+  font-size: clamp(56px, 6.4vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.cta-title em {
+  color: #A9C7B1;
+  font-style: italic;
+}
+
+.cta-sub {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 19px;
+  line-height: 28px;
+}
+
+.cta-btn {
+  gap: 10px;
+  margin-top: 18px;
+  height: 64px;
+  padding-inline: 40px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.cta-btn:hover {
+  background: #E6EEE8;
+}
+
+.cta-btn svg {
+  transition: transform 0.2s;
+}
+
+.cta-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.cta-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 32px;
+  padding-bottom: 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cta-base .footer-links {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.cta-base .footer-links a:hover {
+  color: var(--white);
+}
+
+.cta-copy {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 13px;
+  line-height: 18px;
 }
 
 /* ---------- Collection page: a quiet gallery ---------- */
@@ -1164,38 +1428,26 @@ svg {
     line-height: 25px;
   }
 
-  /* Trust row */
+  /* Trust line */
   .trust {
-    flex-direction: column;
-    gap: 14px;
-    padding-block: 24px;
-    border-top: 1px solid var(--stone);
-    border-bottom: 1px solid var(--stone);
+    gap: 6px 18px;
+    margin-bottom: -16px;
+    font-size: 12px;
+    line-height: 16px;
   }
 
   .trust li {
-    flex: none;
-    gap: 12px;
-    font-size: 15px;
-    line-height: 20px;
+    gap: 6px;
   }
 
   .trust .ico {
-    width: 22px;
-    height: 22px;
+    width: 14px;
+    height: 14px;
   }
 
-  .trust .ship {
-    display: none;
-  }
-
-  .trust .stars svg {
-    width: 22px;
-    height: 22px;
-  }
-
-  .trust .stars svg + svg {
-    display: none;
+  .stars svg {
+    width: 11px;
+    height: 11px;
   }
 
   /* Collection + cards */
@@ -1262,6 +1514,68 @@ svg {
   .card-meta {
     font-size: 13px;
     line-height: 16px;
+  }
+
+  /* Signature pieces slider */
+  .collection-rest {
+    padding-top: 56px;
+  }
+
+  .featured {
+    margin-top: 20px;
+  }
+
+  .featured-track {
+    gap: 14px;
+  }
+
+  .slide {
+    width: 80%;
+  }
+
+  .slide .card-media {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    border-radius: 14px;
+  }
+
+  .slide .card-add {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .slide-label {
+    padding-top: 14px;
+  }
+
+  .slide-num {
+    font-size: 17px;
+    margin-right: 8px;
+  }
+
+  .slide-name {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .slide-price {
+    font-size: 16px;
+  }
+
+  .slide-meta {
+    font-size: 14px;
+  }
+
+  .featured-controls {
+    gap: 16px;
+    padding-top: 24px;
+  }
+
+  .featured-arrows {
+    display: none;
   }
 
   /* Landing collection */
@@ -1357,6 +1671,42 @@ svg {
 
   .footer-links .ig {
     display: none;
+  }
+
+  /* CTA footer */
+  .cta-inner {
+    gap: 16px;
+    padding-top: 80px;
+    padding-bottom: 72px;
+  }
+
+  .cta-title {
+    font-size: 50px;
+    line-height: 50px;
+  }
+
+  .cta-sub {
+    font-size: 17px;
+    line-height: 25px;
+  }
+
+  .cta-btn {
+    width: 100%;
+    height: 60px;
+    margin-top: 12px;
+  }
+
+  .cta-base {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-top: 28px;
+    padding-bottom: 40px;
+  }
+
+  .cta-base .footer-links {
+    flex-wrap: wrap;
+    gap: 10px 20px;
   }
 
   /* Collection page */
